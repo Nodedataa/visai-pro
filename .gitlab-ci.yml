@@ -1,0 +1,60 @@
+# VisAi Pro – GitLab CI/CD
+# Builds frontend and optionally validates backend.
+# Configure CI/CD Variables in GitLab for secrets (e.g. VITE_API_BASE_URL if needed for build).
+
+default:
+  image: node:20-alpine
+
+stages:
+  - build
+  # - deploy   # Uncomment and add deploy job if you use GitLab Pages or a deploy runner
+
+variables:
+  npm_config_cache: "$CI_PROJECT_DIR/.npm"
+  NODE_ENV: production
+
+# Cache node_modules for faster runs
+cache:
+  key: ${CI_COMMIT_REF_SLUG}
+  paths:
+    - frontend/node_modules/
+    - backend/node_modules/
+
+# Frontend: install and build
+build:frontend:
+  stage: build
+  script:
+    - cd frontend
+    - npm ci
+    - npm run build:deploy
+  artifacts:
+    paths:
+      - frontend/dist/
+    expire_in: 1 week
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH
+
+# Backend: install and build (no deploy; deploy via AWS separately)
+build:backend:
+  stage: build
+  script:
+    - cd backend
+    - npm ci
+    - npm run build
+  artifacts:
+    paths:
+      - backend/dist/
+    expire_in: 1 week
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH
+
+# Optional: deploy job (example for GitLab Pages or custom server)
+# deploy:web:
+#   stage: deploy
+#   script:
+#     - echo "Upload frontend/dist/ to your server or use GitLab Pages"
+#   rules:
+#     - if: $CI_COMMIT_BRANCH == "main"
+#   when: manual

@@ -1,0 +1,16 @@
+# VisAi Pro – cPanel subdirectory /VisAipro
+# Copy this file to: public_html/VisAipro/.htaccess
+
+DirectoryIndex index.html
+
+RewriteEngine On
+RewriteBase /VisAipro/
+
+# Optional: redirect /VisAipro to /VisAipro/ so asset paths resolve
+RewriteCond %{REQUEST_URI} ^/VisAipro$
+RewriteRule ^(.*)$ /VisAipro/ [R=301,L]
+
+# SPA fallback: missing files/dirs -> index.html
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.html [L]

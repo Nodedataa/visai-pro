@@ -1,0 +1,58 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+backend/node_modules/
+
+# Build outputs
+dist/
+frontend/dist/
+backend/dist/
+*.tsbuildinfo
+
+# Environment and secrets (do not commit)
+.env
+.env.local
+.env.*.local
+frontend/.env
+backend/.env
+*.pem
+google-services.json
+
+# IDE and editors
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and caches
+*.log
+npm-debug.log*
+.npm
+.cache
+.gradle/
+**/build/
+frontend/android/build/
+frontend/android/.gradle/
+frontend/android/app/build/
+frontend/android/capacitor-cordova-android-plugins/build/
+
+# Optional: keep logo placeholders, ignore only if you want to exclude actual assets
+# frontend/public/logo/*.gif
+# frontend/public/logo/*.png
+
+# Test and coverage
+coverage/
+.nyc_output/
+*.lcov
+
+# Temporary
+tmp/
+temp/
+*.tmp
+*.temp
